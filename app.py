@@ -25,6 +25,10 @@ load_dotenv()
 
 app = Flask(__name__)
 
+def debug_log(*args, **kwargs):
+    if os.getenv("FLASK_DEBUG") == "1":
+        print(*args, **kwargs)
+
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 if not app.secret_key:
@@ -506,9 +510,9 @@ def chat():
         bot_reply = (
             response.choices[0].message.content or ""
         )
-        print("\n===== FINAL BOT RESPONSE =====")
-        print(bot_reply)
-        print("===== END RESPONSE =====\n")
+        debug_log("\n===== FINAL BOT RESPONSE =====")
+        debug_log(bot_reply)
+        debug_log("===== END RESPONSE =====\n")
 
         # SAVE CONVERSATION HISTORY
 
